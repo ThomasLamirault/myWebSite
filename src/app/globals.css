@@ -1,0 +1,270 @@
+@import 'tailwindcss';
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    overflow-x: clip;
+  }
+
+  body {
+    margin: 0;
+    overflow-x: clip;
+    background-color: #faf9f6;
+    color: #0f172a;
+    font-family:
+      ui-sans-serif,
+      system-ui,
+      -apple-system,
+      BlinkMacSystemFont,
+      'Segoe UI',
+      Roboto,
+      sans-serif;
+    -webkit-font-smoothing: antialiased;
+  }
+}
+
+/* Chapter Surface Textures */
+.sofa-workshop-surface {
+  background-image:
+    radial-gradient(circle at 50% 35%, rgba(251, 191, 36, 0.1), transparent 55%),
+    linear-gradient(to right, rgba(56, 189, 248, 0.05) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(56, 189, 248, 0.05) 1px, transparent 1px);
+  background-size:
+    100% 100%,
+    36px 36px,
+    36px 36px;
+}
+
+.arcade-hud-surface {
+  background-image:
+    radial-gradient(circle at 20% 20%, rgba(232, 121, 249, 0.14), transparent 42%),
+    radial-gradient(circle at 80% 75%, rgba(34, 211, 238, 0.14), transparent 45%),
+    repeating-linear-gradient(
+      to bottom,
+      rgba(255, 255, 255, 0.025) 0px,
+      rgba(255, 255, 255, 0.025) 1px,
+      transparent 1px,
+      transparent 4px
+    );
+}
+
+.pop-halftone-surface {
+  background-image: radial-gradient(rgba(0, 0, 0, 0.11) 1.2px, transparent 1.2px);
+  background-size: 18px 18px;
+}
+
+/* Factory Scene SVG Animations */
+@keyframes sofa-conveyor-flow {
+  from {
+    stroke-dashoffset: 0;
+  }
+  to {
+    stroke-dashoffset: -40;
+  }
+}
+
+@keyframes sofa-steam-rise {
+  0%,
+  100% {
+    opacity: 0.25;
+    transform: translateY(2px);
+  }
+  50% {
+    opacity: 0.9;
+    transform: translateY(-4px);
+  }
+}
+
+@keyframes sofa-scan-sweep {
+  0%,
+  100% {
+    transform: translateY(-8px);
+    opacity: 0.5;
+  }
+  50% {
+    transform: translateY(24px);
+    opacity: 1;
+  }
+}
+
+@keyframes sofa-bot-hover {
+  0%,
+  100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(-3px);
+  }
+}
+
+@keyframes sofa-spark-flicker {
+  0%,
+  100% {
+    opacity: 0.2;
+  }
+  45%,
+  65% {
+    opacity: 1;
+  }
+}
+
+@keyframes sofa-rocket-bob {
+  0%,
+  100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(-6px);
+  }
+}
+
+@keyframes soft-pulse {
+  0%,
+  100% {
+    opacity: 0.55;
+  }
+  50% {
+    opacity: 1;
+  }
+}
+
+.sofa-conveyor-dash {
+  animation: sofa-conveyor-flow 2.4s linear infinite;
+}
+
+.sofa-steam {
+  animation: sofa-steam-rise 2.8s ease-in-out infinite;
+}
+
+.sofa-steam-delayed {
+  animation-delay: 1.1s;
+}
+
+.sofa-scan-beam {
+  animation: sofa-scan-sweep 2.6s ease-in-out infinite;
+}
+
+.sofa-bot-bob {
+  animation: sofa-bot-hover 3.2s ease-in-out infinite;
+}
+
+.sofa-bot-bob-delayed {
+  animation: sofa-bot-hover 3.2s ease-in-out 1.4s infinite;
+}
+
+.sofa-spark {
+  animation: sofa-spark-flicker 1.2s ease-in-out infinite;
+}
+
+.sofa-rocket-float {
+  animation: sofa-rocket-bob 2.4s ease-in-out infinite;
+}
+
+.sofa-pulse {
+  animation: soft-pulse 1.5s ease-in-out infinite;
+}
+
+/* Game Credits Arcade SVG Animations */
+.arcade-float {
+  animation: sofa-bot-hover 4s ease-in-out infinite;
+}
+
+.arcade-twinkle {
+  animation: soft-pulse 2.2s ease-in-out infinite;
+}
+
+.arcade-twinkle-delayed {
+  animation: soft-pulse 2.2s ease-in-out 1.1s infinite;
+}
+
+/* Patronage Pop Micro-Animations */
+.pop-sticker {
+  transform: rotate(3deg);
+  transition: transform 0.2s ease;
+}
+
+.pop-frame:hover .pop-sticker,
+.pop-frame:focus-within .pop-sticker {
+  transform: rotate(-2deg) translateY(-3px);
+}
+
+.pop-confetti {
+  animation: sofa-bot-hover 3.6s ease-in-out infinite;
+}
+
+.pop-confetti-delayed {
+  animation: sofa-bot-hover 3.6s ease-in-out 1.4s infinite;
+}
+
+.pop-card {
+  transition:
+    transform 0.18s ease,
+    box-shadow 0.18s ease;
+}
+
+.pop-card:hover,
+.pop-card:focus-visible {
+  transform: translate(-2px, -2px);
+  box-shadow: 7px 7px 0 #000;
+}
+
+.pop-cta {
+  transition:
+    transform 0.15s ease,
+    box-shadow 0.15s ease,
+    background-color 0.15s ease;
+}
+
+.pop-cta:hover,
+.pop-cta:focus-visible {
+  transform: translate(-2px, -2px);
+  box-shadow: 8px 8px 0 #000;
+  background-color: #ff4248;
+}
+
+.pop-cta:active {
+  transform: translate(2px, 2px);
+  box-shadow: 3px 3px 0 #000;
+}
+
+/* Strictly honor prefers-reduced-motion */
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+
+  .sofa-conveyor-dash,
+  .sofa-steam,
+  .sofa-steam-delayed,
+  .sofa-scan-beam,
+  .sofa-bot-bob,
+  .sofa-bot-bob-delayed,
+  .sofa-spark,
+  .sofa-rocket-float,
+  .sofa-pulse,
+  .arcade-float,
+  .arcade-twinkle,
+  .arcade-twinkle-delayed,
+  .pop-confetti,
+  .pop-confetti-delayed {
+    animation: none !important;
+  }
+
+  .pop-frame:hover .pop-sticker,
+  .pop-frame:focus-within .pop-sticker,
+  .pop-card:hover,
+  .pop-card:focus-visible,
+  .pop-cta:hover,
+  .pop-cta:focus-visible,
+  .pop-cta:active {
+    transform: none !important;
+  }
+}
